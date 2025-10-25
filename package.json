@@ -1,0 +1,12 @@
+{
+  "name": "string-calculator-tdd",
+  "version": "1.0.0",
+  "description": "TDD implementation of String Calculator for Incubyte assessment",
+  "main": "stringCalculator.js",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+  }
+}
