@@ -1,5 +1,6 @@
 class StringCalculator {
   Add(numbers) {
+    // Handle empty string
     if (numbers === '') {
       return 0;
     }
@@ -7,6 +8,7 @@ class StringCalculator {
     let delimiter = /,|\n/;
     let numbersString = numbers;
 
+    // Check for custom delimiter
     if (numbers.startsWith('//')) {
       const delimiterEndIndex = numbers.indexOf('\n');
       const delimiterSection = numbers.substring(2, delimiterEndIndex);
@@ -22,13 +24,17 @@ class StringCalculator {
           delimiters.push(this.escapeRegExp(match[1]));
         }
         
+        // Add default delimiters (comma and newline) along with custom ones
+        delimiters.push(',', '\\n');
         delimiter = new RegExp(delimiters.join('|'));
       } else {
-        // Single character delimiter
-        delimiter = new RegExp(this.escapeRegExp(delimiterSection));
+        // Single character delimiter - also include default delimiters
+        const escapedCustom = this.escapeRegExp(delimiterSection);
+        delimiter = new RegExp(`${escapedCustom}|,|\\n`);
       }
     }
 
+    // Split by delimiter and process numbers
     const numberArray = numbersString
       .split(delimiter)
       .map(n => n.trim())
@@ -41,6 +47,7 @@ class StringCalculator {
       throw new Error(`negatives not allowed: ${negatives.join(', ')}`);
     }
 
+    // Sum numbers, ignoring those greater than 1000
     return numberArray
       .filter(n => n <= 1000)
       .reduce((sum, num) => sum + num, 0);
