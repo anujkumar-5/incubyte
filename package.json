@@ -3,10 +3,21 @@
   "version": "1.0.0",
   "description": "TDD implementation of String Calculator for Incubyte assessment",
   "main": "stringCalculator.js",
-  "scripts": {},
-  "keywords": [],
+  "scripts": {
+    "test": "mocha stringCalculator.test.js",
+    "test:watch": "mocha stringCalculator.test.js --watch",
+    "test:coverage": "nyc mocha stringCalculator.test.js"
+  },
+  "keywords": [
+    "tdd",
+    "string-calculator",
+    "mocha",
+    "testing"
+  ],
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "mocha": "^10.2.0",
+    "nyc": "^15.1.0"
   }
 }
